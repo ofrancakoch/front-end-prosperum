@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas</title>
+    <link rel="stylesheet" href="/src/styles/simple-style.css">
+</head>
+<body>
+
+    <div id="sidebar-container"></div>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Tarefas</h1>
+            <div>
+                <button id="abrirNovaTarefaBtn"><span class="material-symbols-rounded">add</span>Nova Tarefa</button>
+            </div>
+        </div>
+
+        <div class="linha-separacao"></div>
+
+        <div class="tasks-list">
+            <div class="filter-actions" style="margin-bottom: 10px;">
+                <input type="search" id="searchTask" placeholder="Buscar tarefa...">
+
+                <label for="classificarPor">Classificar Por:</label>
+                <select id="classificarPor">
+                    <!-- Opções serão preenchidas pelo JS -->
+                </select>
+            </div>
+            
+            <table class="tasks-table">
+                <thead id="tasksTableHead">
+                    <tr>
+                        <th>Titulo</th>
+                        <th>Descrição</th>
+                        <th>Prazo</th>
+                        <th>Tipo</th>
+                        <th>Andamento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tasksTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- Modal Nova Tarefa -->
+        <div class="modal" id="newTaskModal">
+            <div class="modal-content">
+                <span id="closeNewTaskModal" class="close">&times;</span>
+                <h2>Nova Tarefa</h2>
+                <div class="linha-separacao"></div>
+                
+                <form id="newTaskForm">
+                    <label for="titulo">Titulo:</label>
+                    <input type="text" id="titulo" maxlength="50" required><br><br>
+                    
+                    <label for="descricao">Descrição:</label>
+                    <input type="text" id="descricao" maxlength="200" required><br><br>
+
+                    <label for="prazo">Prazo:</label>
+                    <input type="datetime-local" id="prazo" required><br><br>
+
+                    <label for="tipo">Tipo</label>
+                    <select id="tipo" required></select><br><br>
+
+                    <button type="submit" id="addTaskBtn">Adicionar Tarefa</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Editar Tarefa -->
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <span id="closeTaskModal" class="close">&times;</span>
+                <h2 id="modalTitle">Detalhes da Tarefa</h2>
+                <div class="linha-separacao"></div>
+                
+                <form id="editTaskForm">
+                    <input type="hidden" id="editTaskIndex">
+
+                    <label for="editTitulo">Titulo:</label>
+                    <input type="text" id="editTitulo" maxlength="50" required><br><br>
+                    
+                    <label for="editDescricao">Descrição:</label>
+                    <input type="text" id="editDescricao" maxlength="200" required><br><br>
+
+                    <label for="editPrazo">Prazo:</label>
+                    <input type="datetime-local" id="editPrazo" required><br><br>
+
+                    <label for="editTipo">Tipo:</label>
+                    <select id="editTipo" required></select><br><br>
+
+                    <label for="editAndamento">Andamento</label>
+                    <select id="editAndamento" required>
+                        <option value="Concluida">Concluída</option>
+                        <option value="Em Andamento">Em Andamento</option>
+                        <option value="Não Iniciada">Não Iniciada</option>
+                    </select><br><br>
+
+                    <button type="button" id="deleteTaskBtn">Deletar Tarefa</button>
+                    <button type="submit" id="saveTaskBtn">Salvar Alterações</button>
+                </form>
+            </div>
+        </div>
+        
+    </main>
+
+    <script src="/loadSidebar.js" defer></script>
+    <script src="./js/tarefas.js" defer></script>
+</body>
+</html>

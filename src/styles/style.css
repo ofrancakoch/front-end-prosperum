@@ -1,0 +1,1222 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* ==========================
+   RESET & BASE
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f7f5;
+  color: #333;
+}
+
+:root {
+  --verde: #27ae60;
+  --verde-escuro: #1B5B0F;
+  --verde-hover: #63955A;
+  --vermelho: #e74c3c;
+}
+
+footer {
+  margin-left: 270px;
+  transition: margin-left 0.4s ease;
+}
+
+.linha-separacao {
+    height: 2px;
+    background-color: var(--verde-escuro);
+    margin: 20px 0;
+    margin-left: 20px;
+    width: calc(100% - 40px);
+}
+
+/* ==========================
+   CONTAINER BASE
+========================== */
+
+.container {
+  height: auto;
+  max-width: 100%;
+  padding: 0 20px;
+  margin-left: 270px;
+  transition: margin-left 0.4s ease;
+  display: grid;
+  box-sizing: border-box;
+}
+
+.financeiro .container {
+  padding-right: 10px;
+  padding-left: 20px;
+}
+
+/* ==========================
+   DESEMPENHO
+========================== */
+
+.desempenho {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.desempenho h1 {
+  text-align: left;
+}
+
+.desempenho-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+
+.cards-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: fit-content;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+  padding: 1rem;
+}
+
+/* Botão de olhinho */
+.cards-wrapper .toggle-privacy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--verde-escuro);
+  font-size: 1.5rem;
+  z-index: 10;
+}
+
+/* Overlay de privacidade */
+.privacy-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85); /* camada branca semi-transparente */
+  backdrop-filter: blur(4px); /* opcional: desfoca o conteúdo */
+  border-radius: 10px;
+  display: none; /* inicia invisível */
+  z-index: 5;
+}
+
+.cards-wrapper .card {
+  flex: 0 0 auto;
+  width: 250px;
+  
+  border-radius: 10px;
+  padding: 1.5rem;
+  
+}
+
+.desempenho button {
+  align-self: center; /* botão centralizado */
+  padding: 0;
+  background: transparent;
+  color: var(--verde-escuro);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.saudacao {
+  margin: 20px 0 10px 20px;
+  font-size: large;
+  font-weight: bold;
+  text-align: left;
+  justify-self: start;
+  color: white;
+  border-radius: 8px;
+
+  background: var(--verde);
+  width: calc(100% - 20px);
+
+  padding: 10px 20px;
+  border: none;
+}
+
+.saudacao p {
+  font-weight: lighter;
+  opacity: 0.8;
+}
+
+.descricao {
+  color:#168E00;
+  font-weight: bold;
+  
+}
+.valor {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: .5rem 0;
+}
+
+
+
+.azul { color: #2980b9; }
+.laranja { color: #f39c12; }
+.verde { color: var(--verde); }
+.vermelho { color: var(--vermelho); }
+
+/* ==========================
+   ATALHOS
+========================== */
+.atalhos {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 10px 0 0 20px;
+}
+
+.atalhos button {
+  flex: 1;
+  min-width: 120px;
+  background: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  padding: .8rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.atalhos button:hover {
+  background: #d0f0d3;
+}
+
+/* ==========================
+   ATUALIZAÇÕES
+========================== */
+
+.atualizações {
+  display: flex;
+  justify-content: left;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-left: 20px;
+}
+
+.atualizações button {
+  flex: 1;
+  min-width: 120px;
+  background: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  padding: .8rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.atu button:hover {
+  background: #d0f0d3;
+}
+
+/* ==========================
+   COMPROMISSOS
+========================== */
+
+.compromissos {
+  display: flex;
+  flex-direction: column; /* título em cima, items abaixo */
+  gap: 1rem; /* espaço entre título e lista de cards */
+  padding: 10px 20px 20px 20px;
+  background-color:#d0f0d3;
+  border-radius: 20px;
+  height: fit-content;
+  width: 100%;
+}
+
+
+.compromissos h2 {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.compromissos .cards {
+  display: flex;       /* items lado a lado */
+  flex-direction: row; /* linha */
+  gap: 1rem;           /* espaçamento entre cards */
+  flex-wrap: wrap;     /* quebra linha em telas pequenas */
+  justify-content: flex-start; /* alinha à esquerda */
+}
+
+#compromissosDoDia {
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#compromissosDoDia .nenhum-compromisso {
+  text-align: center;
+}
+
+.item {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  flex: 1;              /* distribui espaço igualmente */
+  width: fit-content;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column; /* título, descrição e botão empilhados */
+}
+
+.item:hover {
+  transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ==========================
+   REGISTROS
+========================== */
+
+.registros {
+  display: flex;
+  flex-direction: column; /* título em cima, items abaixo */
+  gap: 1rem; /* espaço entre título e lista de cards */
+  padding: 10px 20px 20px 20px;
+  background-color: #d0f0d3;
+  border-radius: 20px;
+  height: fit-content;
+  width: 100%;
+  margin-bottom: 10px;
+  
+}
+.registros h2{
+  text-align: center;
+}
+
+/* ==========================
+   DESPESAS LISTA
+========================== */
+
+.item-despesa {
+  background-color: var(--verde-escuro);
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: fit-content;   /* <-- card fica do tamanho do texto */
+  margin: 10px auto;
+}
+
+.item-despesa hr {
+  width: 70%;
+  margin: 12px auto;
+  border: 0;
+  border-top: 2px solid #ffffff50;
+}
+
+/* ==========================
+   RESUMO FINANCEIRO
+========================== */
+
+.resumo {
+  margin-top: -50px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 10px;
+  text-align: center;
+}
+
+.card-resumo {
+  background: white;
+  border-radius: 16px;
+  padding: 20px 25px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.titulo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.receita {
+  color: var(--verde-escuro);
+}
+
+.despesa {
+  color: var(--vermelho);
+}
+
+.subtitulo {
+  font-size: 15px;
+  font-weight: bold;
+  color: #168E00;
+  margin-bottom: 5px;
+}
+
+.despesa-sub {
+  color: var(--vermelho);
+}
+
+.valor {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.despesa-valor {
+  color: var(--vermelho);
+}
+
+.texto {
+  font-size: 14px;
+  color: white;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ==========================
+   GRÁFICO
+========================== */
+
+.grafico {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grafico img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+/* ==========================
+   DROPDOWN
+========================== */
+
+.dropdown {
+  display: inline-block;
+  position: relative;
+  margin: 0;
+}
+
+.dropdown button {
+  background-color: var(--verde-escuro);
+  border-radius: 16px;
+  color: white;
+  padding: 10px 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.dropdown .content {
+  display: none;             /* começa escondido */
+  position: absolute;
+  background-color: #E6E6E8;
+  min-width: 120px;
+  box-shadow: 2px 2px 5px rgb(59, 59, 59);
+  border-radius: 10px;
+  padding: 5px;
+  white-space: nowrap;       /* impede quebra de linha */
+  flex-direction: row;       /* itens lado a lado */
+  gap: 10px;
+  z-index: 1;
+}
+
+.dropdown .content a {
+  display: inline-block;
+  padding: 8px 12px;
+  font-weight: 400;
+  color: black;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.dropdown .content a:hover {
+  background-color: #d4d4d4;
+}
+
+/* Mostra o dropdown ao passar o mouse */
+.dropdown:hover .content {
+  display: flex;
+}
+
+.dropdown:hover button {
+  background-color: #114109;
+}
+
+/* ==========================
+   BOTÕES E OPÇÕES
+========================== */
+
+.opcoes {
+  display: flex;             /* mantém flexbox */
+  flex-direction: row;       /* agora é linha: botões e gráfico lado a lado */
+  gap: 30px;                 /* espaço entre botões e gráfico */
+  text-align: center;
+  justify-content: center;   /* centraliza horizontalmente */
+  align-items: center;   /* alinha topo */
+  min-height: 12vh;
+}
+
+.botoes {
+  display: flex;
+  flex-direction: column;    /* botões um em cima do outro */
+  gap: 60px;
+  flex: 0 0 auto;            /* mantém largura natural dos botões */
+}
+
+.grafico {
+  flex: 1;                   /* ocupa todo espaço restante ao lado dos botões */
+  max-width: 600px;          /* opcional */
+  margin: 0;
+  background-color: #f5f5f5;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+.grafico canvas {
+    /* deixa o canvas responsivo */
+    width: 100% !important;
+    height: 300px !important;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.search {
+  padding-left: 25px;
+}
+
+#search-bar  {
+  background-color: var(--verde-escuro);
+  border: none;
+  border-radius: 16px;
+  padding: 7px 16px;
+  position: relative;
+  font-weight: bold;
+
+}
+
+#search-bar::placeholder {
+  color: white;
+}
+
+.create hr{
+  margin-top: 20px;
+}
+
+.create .plus{
+  font-size: 15px;
+  margin-right: 8px;
+  position: relative;
+  font-weight: 1000;
+  
+}
+
+#create-task-btn {
+  background-color: var(--verde-escuro);
+  border: none;
+  border-radius: 16px;
+  padding: 7px 16px;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  top: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  justify-content: center;
+}
+
+.destaques {
+  position: relative;
+  top: 10px;
+}
+
+.destaques hr{
+  margin-top: 20px;
+
+}
+
+.divider {
+  display: grid;
+  gap: 20px;
+}
+
+.accordion {
+  background: white;
+  width: 200px;
+  border-radius: 16px;
+  
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  color: var(--verde-escuro);
+  cursor: pointer;
+  position: relative;
+  top: 20px;
+}
+
+.accordion .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  padding: 7px 16px;
+}
+
+.accordion .arrow {
+  transition: transform .2s;
+}
+
+.accordion .content{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+  padding-top: 0;
+}
+
+.accordion .content p{
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: #f7f7f7;
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-left: 20px;
+  margin-top: 32px;
+  background: #eee;
+  padding: 8px;
+  border-radius: 16px;
+  width: 320px;
+}
+
+.tab {
+  padding: 12px 15px;
+  border: none;
+  background: #eee;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 400;
+  width: 100%;
+}
+
+.tab.active {
+  background: #fff;
+  color: rgb(0, 0, 0);
+}
+
+/* Conteúdo das tabs */
+.tab-content {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+  
+}
+
+.tab-content.active {
+  display: flex;
+}
+
+.tab-content input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0 10px 20px;
+  width:  320px;
+}
+
+.tab-content input::placeholder {
+  color: var(--verde-escuro);
+}
+
+
+
+.datetime {
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: sans-serif;
+  margin-left: 20px;
+}
+
+.datetime #schedule-icon {
+  font-size: 20px;
+  color: var(--verde);
+}
+
+.datetime-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+}
+
+.datetime-header span{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.datetime-content {
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: 10px;
+}
+
+.field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.field input,
+.field select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    width: 250px;
+}
+
+/* Toggle "All day" */
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.toggle input {
+    display: none;
+}
+
+.slider {
+    width: 32px;
+    height: 18px;
+    background: #ddd;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    transition: 0.3s;
+}
+
+.toggle input:checked + .slider {
+    background: #27ae60;
+}
+
+.toggle input:checked + .slider::before {
+    transform: translateX(14px);
+}
+
+.save-comp {
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 20px;
+  width: 320px;
+  margin-top: 10px;
+}
+
+.input-error {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+input.error, select.error {
+    border-color: #e74c3c !important;
+    background: #ffe5e5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   Estilo geral dos cards
+========================= */
+.event-card {
+    position: relative; /* necessário para posicionar o botão */
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin: 15px 0 15px 20px;
+    background: linear-gradient(290deg, var(--verde), #ffffff);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    width: 320px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+
+.event-card h3 {
+  margin: 8px 0;
+  margin-left: 15px;
+  color: var(--verde-escuro);
+  font-size: 1.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* corta em uma linha */
+}
+
+.event-card p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  color: #555;
+  display: -webkit-box;
+  line-clamp: 2; /* mostra 2 linhas */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* -------------------------
+   Estilo para ícones Material Symbols
+------------------------- */
+.event-card p span.material-symbols-rounded,
+.event-card #time-text span.material-symbols-rounded {
+  vertical-align: middle;
+  margin-right: 6px;
+  font-size: 18px;
+  color: var(--verde-escuro); /* mesma cor do título */
+}
+
+/* -------------------------
+   Horário do evento
+------------------------- */
+.event-card #time-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--verde-escuro);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.event-card #time-text span {
+  font-size: 20px;
+}
+
+/* -------------------------
+   Texto de destaque (negrito)
+------------------------- */
+.event-card strong {
+  margin-right: 4px;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #ff5252;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.delete-btn:hover {
+    transform: scale(1.2);
+}
+
+/* -------------------------
+   Responsividade
+------------------------- */
+@media (max-width: 400px) {
+  .event-card {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+#calendar {
+    flex: 1;              
+    width: calc(100% - 20px);   
+    margin-top: 20px;   
+
+}
+
+.floating-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.floating-btn button {
+    background-color: var(--verde);
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, transform 0.2s;
+    position: relative;
+}
+
+.floating-btn button:hover {
+    transform: scale(1.05);
+}
+
+.chat-tooltip {
+    position: absolute;
+    bottom: 75px; /* acima do botão */
+    background: #333;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(5px);
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* seta do tooltip */
+.chat-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+/* quando passa o mouse */
+.floating-btn:hover .chat-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.welcome h1{
+    padding-left: 25px;
+    padding-top: 18px;
+}
+
+.welcome .card{
+    background: #e8f5e9;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin: 15px 0 15px 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    width: calc(100% - 50px);
+}
+
+.tarefas {
+  display: flex;
+  flex-direction: column; /* título em cima, items abaixo */
+  gap: 1rem; /* espaço entre título e lista de cards */
+  padding: 10px 20px 20px 20px;
+  background-color: #d0f0d3;
+  border-radius: 20px;
+  height: fit-content;
+  width: 100%;
+}
+
+.tarefas p{
+  text-align: center;
+}
+
+
+.tarefas h2{
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Container de cards */
+.tarefas .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+  justify-content: space-around;
+  
+}
+
+/* Card individual */
+.tarefas .cards .card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Hover no card */
+.tarefas .cards .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Título da tarefa */
+.tarefas .cards .card h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Descrição */
+.tarefas .cards .card p {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* limita a 2 linhas */
+  -webkit-box-orient: vertical;
+  text-align: left;
+}
+
+/* Prazo */
+.tarefas .cards .card small {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Cores de andamento (opcional, caso queira borda colorida) */
+.tarefas .cards .card[data-andamento="Concluida"] {
+  border-left: 4px solid green;
+}
+
+.tarefas .cards .card[data-andamento="Em Andamento"] {
+  border-left: 4px solid orange;
+}
+
+.tarefas .cards .card[data-andamento="Não Iniciada"] {
+  border-left: 4px solid red;
+}
+
+/* Grid */ 
+.page-grid { 
+  display: grid; 
+  grid-template-columns: auto 1fr; 
+  gap: 20px; 
+} 
+
+.home-grid { 
+  grid-template-columns: 2.5fr 1.5fr; /* esquerda maior que direita */ 
+} 
+
+.left-panel { 
+  grid-column: 1 / 2; 
+  height: 100vh; 
+  padding: 10px; 
+} 
+
+.right-panel { 
+  grid-column: 2 / 3; 
+  height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.finance-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.finance-cards .card {
+    flex: 1 1 200px;
+    padding: 1.2rem 1rem;
+    background-color: #f7f7f7;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.finance-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+}
+
+.finance-cards .card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: #555;
+    text-align: center;
+}
+
+.finance-cards .card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+}
+
+/* Cores específicas para cada tipo */
+#receitaTotal {
+    color: #2ecc71; /* verde */
+}
+
+#despesaTotal {
+    color: #e74c3c; /* vermelho */
+}
+
+#lucroLiquido {
+    color: #27ae60; /* verde escuro */
+}
+
+#margemLucro {
+    color: #f39c12; /* laranja/dourado */
+}
+
+#capitalGiro {
+    color: #2980b9; /* azul */
+}
+
+#indiceLiquidez {
+    color: #8e44ad; /* roxo */
+}
+
+/* ===============================
+   Cards de Registros Recentes
+   =============================== */
+#registrosDoDia {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: space-around;
+      
+}
+
+
+
+#registrosDoDia .card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+    width: 100%;
+}
+
+#registrosDoDia .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#registrosDoDia .card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1rem;
+}
+
+#registrosDoDia .card p {
+    margin: 0 0 4px 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+#registrosDoDia .card small {
+    font-size: 0.8rem;
+    color: #888;
+}

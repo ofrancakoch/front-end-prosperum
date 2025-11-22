@@ -1,0 +1,174 @@
+/* ==========================
+   RESET & BASE
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f5f7f5;
+  color: #333;
+}
+
+:root {
+  --verde: #27ae60;
+  --verde-escuro: #1B5B0F;
+  --verde-hover: #63955A;
+  --vermelho: #e74c3c;
+}
+
+/* ==========================
+   HEADER
+========================== */
+.top-bar {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  padding: 1.2rem 2rem;
+  font-size: 1.3rem;
+}
+
+.divider {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+
+.accordion {
+  background: var(--verde-escuro);
+  width: 200px;
+  border-radius: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  color: white;
+  cursor: pointer;
+  position: relative;
+  top: 20px;
+  overflow: hidden; /* evita que a caixa cresça */
+}
+
+.accordion .header {
+  padding: 7px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+}
+
+.accordion .content {
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+  background-color: f7f7f7;
+}
+
+.accordion .content p {
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  color: var(--verde-escuro);
+}
+
+.accordion.active .content {
+    padding: 12px;
+    max-height: 200px;
+}
+
+.accordion .content input[type="date"] {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+}
+
+.accordion.prazo {
+    margin: 0 auto;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+.accordion.prazo .header {
+    background-color: white;
+    color: var(--verde-escuro);
+}
+
+.accordion.prazo .content {
+    background-color: white;
+    
+}
+
+.prazo input[type="date"] {
+    transform: scale(0.9);
+    transform-origin: top left;
+    padding: 10px;
+    height: 32px;
+    
+}
+
+form input {
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    width: 100%;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+form textarea {
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    width: 100%;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    resize: none;
+}
+
+form textarea::placeholder {
+    color: var(--verde-escuro);
+    opacity: 0.7;
+    font-weight: 500;
+}
+
+form input::placeholder {
+    color: var(--verde-escuro);
+    opacity: 0.7;
+    font-weight: 500;
+}
+
+form button {
+    background-color: var(--verde-escuro);
+    border: none;
+    border-radius: 16px;
+    padding: 10px 20px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background-color 0.3s;
+    margin-top: 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+form button:hover {
+    background-color: var(--verde-hover);
+}
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.detalhes-tarefas button{
+    display: block;       /* permite centralizar */
+    margin: 20px auto 0;
+}
+

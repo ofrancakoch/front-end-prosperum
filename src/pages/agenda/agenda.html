@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Agenda</title>
+        <link rel="stylesheet" href="/src/styles/style.css">
+        <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+        <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+    </head>
+    <body>
+        <div id="sidebar-container"></div>
+
+        <main class="container">
+
+            <div class="page-grid">
+
+                <!-- Painel da esquerda -->
+                <div class="left-panel">
+
+                    <div class="tabs">
+                        <button class="tab active" data-tab="appointments">Compromissos</button>
+                        <button class="tab" data-tab="event">Eventos</button>
+                    </div>
+
+                    <!-- Aba de compromissos -->
+                    <div class="tab-content active" id="appointments">
+                        <form id="agendaForm">
+                            <input type="text" placeholder="Nome do compromisso">
+                            <input type="text" placeholder="Descrição">
+                            <input type="text" placeholder="Localização">
+
+                            <div class="datetime">
+                                <div class="datetime-header">
+                                    <span id="schedule-icon" class="material-symbols-rounded">schedule</span>
+                                    <span>Dia e Hora</span>
+
+                                    <label class="toggle">
+                                        <input type="checkbox" id="all-day">
+                                        <span class="slider"></span>
+                                        <span class="label">Dia todo</span>
+                                    </label>
+                                </div>
+
+                                <div class="datetime-content">
+                                    <div class="field">
+                                        <label>Em</label>
+                                        <input type="date">
+                                    </div>
+
+                                    <div class="field">
+                                        <label>De</label>
+                                        <input type="time" id="time-start">
+                                    </div>
+
+                                    <div class="field">
+                                        <label>Até</label>
+                                        <input type="time" id="time-end">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <button class="save-comp" type="submit">Salvar Compromisso</button>
+                        </form>
+                    </div>
+
+                    <!-- Aba de eventos -->
+                    <div class="tab-content" id="event">
+                        <div id="eventosContainer"></div>
+                    </div>
+
+                </div> <!-- fim left-panel -->
+
+                <!-- Painel da direita -->
+                <div class="right-panel">
+                    <div id="calendar"></div>
+                </div>
+
+            </div>
+        </main>
+
+        <script src="/loadSidebar.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js" defer></script>
+        <script src="/script.js" defer></script>
+    </body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Financeiro</title>
+        <link rel="stylesheet" href="/src/styles/style.css">
+    </head>
+    <body class="financeiro">
+        <div id="sidebar-container"></div>
+        
+        <main class="container">
+            <section class="welcome">
+                <h1>Financeiro</h1>
+                <div class="linha-separacao"></div>
+                <div class="welcome card">
+                    <h3>Bem-Estar Financeiro</h3>
+                    <br>
+                    <p class="descricao">Saudavel</p>
+                </div>
+            </section>
+
+            <br>
+
+            <section class="opcoes">
+                <div class="botoes">
+                    <div class="dropdown">
+                        <button class="dropbtn" data-menu="grafico">Grafico</button>
+                        <div id="grafico-btn"class="content">
+                            <a href="">Texto</a>
+                            <a href="">Barra</a>
+                        </div>
+                    </div>
+
+                    <div class="dropdown">
+                        <button class="dropbtn" data-menu="periodo">Periodo</button>
+                        <div id="periodo-btn" class="content">
+                            <a href="">Mensal</a>
+                            <a href="">Trimestral</a>
+                            <a href="">Semestral</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="grafico">
+                    <canvas id="meuGrafico" width="400" height="200"></canvas>
+                </div>
+            </section>
+
+            <div class="linha-separacao"></div>
+
+            <section class="resumo">
+                <div class="grid">
+
+                    <section class="finance-cards">
+                        <div class="card">
+                            <h3>Receita Total</h3>
+                            <p id="receitaTotal">R$ 0,00</p>
+                        </div>
+                        <div class="card">
+                            <h3>Despesa Total</h3>
+                            <p id="despesaTotal">R$ 0,00</p>
+                        </div>
+                        <div class="card">
+                            <h3>Lucro Líquido</h3>
+                            <p id="lucroLiquido">R$ 0,00</p>
+                        </div>
+                        <div class="card">
+                            <h3>Margem de Lucro</h3>
+                            <p id="margemLucro">0%</p>
+                        </div>
+                        <div class="card">
+                            <h3>Capital de Giro</h3>
+                            <p id="capitalGiro">R$ 0,00</p>
+                        </div>
+                        <div class="card">
+                            <h3>Índice de Liquidez</h3>
+                            <p id="indiceLiquidez">0</p>
+                        </div>
+                    </section>
+
+
+                </div>
+            </section>
+        </main>
+
+        <script src="/loadSidebar.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="./js/financeiro.js" defer></script>
+    </body>
+</html>

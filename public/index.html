@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Financeiro</title>
+  <link rel="stylesheet" href="/src/styles/style.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="container">
+
+
+    <section class="saudacao">
+      <h1>Bem-vindo(a), Vanessa!</h1>
+      <p>Confira as últimas atualizações do seu painel financeiro.</p>
+    </section>
+
+    <section class="painel">
+      
+    </section>
+
+    <section class="desempenho">
+      <div class="desempenho-header" style="position:relative;">
+        <h1>Desempenho</h1>
+
+        <!-- Botão olhinho no topo -->
+        <button class="toggle-privacy" style="
+          position:absolute;
+          top:0;
+          right:0;
+          z-index:10;
+          background:none;
+          border:none;
+          cursor:pointer;
+          color:black;
+          margin-top:10px
+        ">
+          <span class="material-symbols-rounded">visibility_off</span>
+        </button>
+      </div>
+
+      <div class="cards-wrapper finance-cards" id="desempenho-cards" style="position:relative;">
+        <!-- Overlay de privacidade -->
+        <div class="privacy-overlay" style="
+          display:none; 
+          position:absolute; 
+          inset:0; 
+          background:rgba(255, 255, 255, 0.5); 
+          border-radius:8px;
+          z-index:5;
+        "></div>
+
+        <!-- Cards -->
+        <div class="card">
+          <h3>Receita Total</h3>
+          <p id="receitaTotal" class="valor verde">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h3>Despesa Total</h3>
+          <p id="despesaTotal" class="valor vermelho">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h3>Lucro Líquido</h3>
+          <p id="lucroLiquido" class="valor azul">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h3>Margem de Lucro</h3>
+          <p id="margemLucro" class="valor laranja">0%</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="atalhos">
+      <button onclick="location.href='/src/pages/agenda/agenda.html'">Compromissos</button>
+      <button onclick="location.href='/src/pages/tarefas/tarefas.html'">Tarefas</button>
+      <button onclick="location.href='/src/pages/registros/registros.html'">Registros</button>
+      
+    </section>
+
+    <div class="linha-separacao"></div>
+
+    <section class="atualizações">
+      <section class="compromissos">
+        <h2>Compromissos do dia</h2>
+        <div class="cards" id="compromissosDoDia"></div>
+      </section>
+
+
+      <section class="tarefas">
+        <h2>Tarefas</h2>
+        <div class="cards" id="tarefasDoDia"></div>
+      </section>
+
+
+      <section class="registros">
+        <h2>Registros</h2>
+        <div class="cards" id="registrosDoDia"></div>
+      </section>
+
+    </section>
+
+
+    <div class="floating-btn">
+      <button onclick="location.href='/src/pages/assistente/assistente.html'"><span
+          class="material-symbols-rounded">chat</span></button>
+      <span class="chat-tooltip">Assistente</span>
+    </div>
+  </main>
+
+
+
+  <script src="/loadSidebar.js" defer></script>
+  <script src="/script.js" defer></script>
+</body>
+
+</html>
